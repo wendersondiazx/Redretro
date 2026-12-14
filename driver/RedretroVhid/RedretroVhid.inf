@@ -1,0 +1,64 @@
+;
+; RedretroVhid.inf - Redretro virtual gamepad driver (KMDF + Virtual HID Framework)
+; Author: Wenderson Dias
+;
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderName%
+DriverVer=12/14/2026,26.12.0.0
+CatalogFile=RedretroVhid.cat
+PnpLockdown=1
+
+[DestinationDirs]
+DefaultDestDir=13
+
+[SourceDisksNames]
+1=%DiskName%,,,""
+
+[SourceDisksFiles]
+RedretroVhid.sys=1
+
+[Manufacturer]
+%ProviderName%=Models,NTamd64.10.0...16299
+
+[Models.NTamd64.10.0...16299]
+%DeviceName%=Install,Root\RedretroVirtualGamepad
+
+[Install.NT]
+CopyFiles=DriverCopy
+
+[DriverCopy]
+RedretroVhid.sys
+
+[Install.NT.HW]
+AddReg=Install_HW_AddReg
+
+[Install_HW_AddReg]
+; VHF must sit below a HID source driver.
+HKR,,"LowerFilters",0x00010000,"vhf"
+; SYSTEM and Administrators: full access. Interactive users: read/write (the Redretro app).
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)"
+
+[Install.NT.Services]
+AddService=RedretroVhid,0x00000002,ServiceInstall
+
+[ServiceInstall]
+DisplayName=%ServiceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\RedretroVhid.sys
+
+[Install.NT.Wdf]
+KmdfService=RedretroVhid,KmdfInstall
+
+[KmdfInstall]
+KmdfLibraryVersion=1.33
+
+[Strings]
+ProviderName="Wenderson Dias"
+DiskName="Redretro Driver Disk"
+DeviceName="Redretro Virtual Gamepad Bus"
+ServiceName="Redretro Virtual Gamepad"

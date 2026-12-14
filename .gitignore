@@ -1,0 +1,9 @@
+# Build output
+/build*/
+/out/
+/obj/
+/dist/
+/driver/obj/
+/driver/package/
+*.user
+.vs/

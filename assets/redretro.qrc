@@ -1,0 +1,11 @@
+<RCC>
+  <qresource prefix="/art">
+    <file>app-icon.png</file>
+    <file alias="logo.png">../src/logo.png</file>
+    <file>controllers/ps3.png</file>
+    <file>controllers/ps4.png</file>
+    <file>controllers/ps5.png</file>
+    <file>controllers/xbox_one.png</file>
+    <file>controllers/xbox_series.png</file>
+  </qresource>
+</RCC>
